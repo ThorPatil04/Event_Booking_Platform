@@ -1,0 +1,9 @@
+<div class="event-list">
+  <h1>Upcoming events</h1>
+  <div class="event-card" *ngFor="let event of events">
+    <a [routerLink]="['/events', event.id]">
+      <h3>{{ event.title }}</h3>
+      <p>{{ event.location }} · {{ event.startTime | date }}</p>
+    </a>
+  </div>
+</div>
