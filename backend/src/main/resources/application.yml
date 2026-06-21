@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: event-booking-platform
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eventbooking
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  jwt:
+    secret: change-this-to-a-long-random-secret-in-env-vars
+    expiration-ms: 900000      # 15 min access token
+    refresh-expiration-ms: 604800000  # 7 days
+
+logging:
+  level:
+    com.eventbooking: DEBUG
