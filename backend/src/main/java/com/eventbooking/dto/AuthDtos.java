@@ -6,5 +6,7 @@ public class AuthDtos {
 
     public record LoginRequest(String email, String password) {}
 
-    public record AuthResponse(String token, String email, String role) {}
+    public record RefreshRequest(String refreshToken) {}
+
+    public record AuthResponse(String accessToken, String refreshToken, String email, String role) {}
 }

@@ -37,6 +37,11 @@ public class JwtService {
                 .parseSignedClaims(token).getPayload().getSubject();
     }
 
+    public String extractRole(String token) {
+        return (String) Jwts.parser().verifyWith(key).build()
+                .parseSignedClaims(token).getPayload().get("role");
+    }
+
     public boolean isValid(String token) {
         try {
             Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
