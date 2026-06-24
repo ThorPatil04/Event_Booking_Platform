@@ -1,0 +1,28 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create account</h2>
+
+    <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+    <div class="form-group">
+      <label>Full name</label>
+      <input [(ngModel)]="fullName" placeholder="Jane Doe" type="text" />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input [(ngModel)]="email" placeholder="jane@example.com" type="email" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input [(ngModel)]="password" placeholder="Min 8 characters" type="password" />
+    </div>
+
+    <button (click)="submit()" [disabled]="loading" class="btn-primary">
+      {{ loading ? 'Creating account...' : 'Register' }}
+    </button>
+
+    <p class="auth-link">Already have an account? <a routerLink="/login">Log in</a></p>
+  </div>
+</div>

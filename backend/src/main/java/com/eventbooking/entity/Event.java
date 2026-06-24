@@ -19,21 +19,16 @@ public class Event {
     @Column(nullable = false)
     private String title;
 
-    @Column(length = 2000)
-    private String description;
-
     private String category;
     private String location;
-
     private Instant startTime;
-    private Instant endTime;
 
     @Column(nullable = false)
     private int totalSeats;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "organizer_id")
-    private User organizer;
+    // Tracks which organizer created the event — used for ownership check in PUT
+    private String organizerId;
 
-    private Instant createdAt = Instant.now();
+    @Version
+    private Long version;  // optimistic locking — do not remove
 }

@@ -1,6 +1,23 @@
-<div class="login-form">
-  <h2>Log in</h2>
-  <input [(ngModel)]="email" placeholder="Email" type="email" />
-  <input [(ngModel)]="password" placeholder="Password" type="password" />
-  <button (click)="submit()">Log in</button>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Log in</h2>
+
+    <div *ngIf="error" class="error-banner">{{ error }}</div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input [(ngModel)]="email" placeholder="jane@example.com" type="email" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input [(ngModel)]="password" placeholder="Password" type="password" />
+    </div>
+
+    <button (click)="submit()" [disabled]="loading" class="btn-primary">
+      {{ loading ? 'Logging in...' : 'Log in' }}
+    </button>
+
+    <p class="auth-link">No account? <a routerLink="/register">Register</a></p>
+  </div>
 </div>
